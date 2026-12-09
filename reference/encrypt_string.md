@@ -28,5 +28,5 @@ Encrypted base64-encoded string
 dir <- system.file("extdata", package = "rcdf")
 pub_key <- file.path(dir, 'sample-public-key.pem')
 encrypt_string('hello', pub_key)
-#> [1] "h0KsP3Sg1kQVmh+O8HzAMRXBQr3sWIecoyXCB32mw5vhNCTDeczMwrZHum9PhxW4ANRSwHl75bptZ1vMRDEqmbrTbkV0K6lOT0Qgsj+F6e+eoFeF3lNuZqZojv/GA/QhhxfjJijrm1ourihLHYfiLKan5qG0zUPF7V5xAUFhtgfc2zIuSilcxyNiEJBWOoixA51jIIU3pPe8WVOttNhxctEsjAwzPikAYC987E3n5b5/8pX/yW0vxXDUZgPw7OWlcJlWyH/eHHIZyu9B7a9sxqnT1Hb2bFd6Oa88uwRAxJe4/Vs5/nb6ag4JRi9osQ2flnzIj0fWMTiXWMpioYZjdw=="
+#> [1] "SzpTykb1IfcIkthV4evf7uGxnqVF31wtwWIOt6HadbC2wJNYqVSb2HovvST3YQgbhMATqyYB6Rm/gXBYTu309glHirfW8bKN4tunYCfR/Xc+KvpvWy4TKTCWSzF2S0yfaP5nfRnmmCoFRcdLAc1XITqUjBLdzZqpPjs7+JCWmSuavtm/JE3i4KwQOXYnwwOeD1o2dJhXw/rp/K4Qa5uEJe62wqDT4mBwOjMkKv1Jvg8iJvmvvmD7Z0VviHMpc3Nd4gCfg+doaa3AXZvffi7DGMtPSf6DA0VgPBxXOPtS7fPUI3CzKq2oUtUrrByrrirBFDgaOv19eRDLSJwrm0uIng=="
 ```
