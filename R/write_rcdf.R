@@ -10,7 +10,7 @@
 #'   collected into R, so it can be larger than memory. Lazy tables on other databases are
 #'   collected first. See \code{\link{write_parquet}} for the effect on the source connection.
 #' @param path The path where the RCDF file will be written. The file will be saved with a \code{.rcdf} extension if not already specified.
-#' @param pub_key The public RSA key used to encrypt the AES encryption keys.
+#' @param pub_key The recipient's public key (an ML-KEM or RSA key object, or a path to its \code{.pem} file), used to encrypt the archive's data key. See [generate_keys()].
 #' @param ... Additional arguments passed to helper functions if needed.
 #' @param metadata A list of metadata to be included in the RCDF file. Recognised fields:
 #'   \code{dictionary} (a data frame, or a path to a .json/.csv/.xlsx/.parquet file),
@@ -121,7 +121,6 @@ write_rcdf <- function(data, path, pub_key, ..., metadata = list(), ignore_dupli
 
   meta <- list(
     log_id = key_uuid,
-    key =  encrypt_string(key, pub_key = key_pub),
     created_at = current_time,
     meta = meta,
     area_names = area_names,
@@ -135,6 +134,13 @@ write_rcdf <- function(data, path, pub_key, ..., metadata = list(), ignore_dupli
     version = as.character(utils::packageVersion('rcdf')),
     checksum = checksum
   )
+
+  # Assigned, not built into list(): a NULL field would be written as {}.
+  if (is_mlkem_key(key_pub)) {
+    meta$wrapped_key <- wrap_key_mlkem(key, key_pub)
+  } else {
+    meta$key <- encrypt_string(key, pub_key = key_pub)
+  }
 
   if(!is.null(metadata$created_at)) {
     meta$created_at <- metadata$created_at

@@ -4,7 +4,7 @@
 #' @param decryption_keys Decryption keys associated with each RCDF file. Must match the length of the vector passed in the \code{rcdf_files} argument.
 #' @param passwords Password of the associated decryption keys. Must match the length of \code{decryption_keys}.
 #' @param merged_file_path File path or name of the merged RCDF file.
-#' @param pub_key Public key to encrypt the merged file. If \code{NULL}, a new RSA key pair will be generated.
+#' @param pub_key Public key to encrypt the merged file. If \code{NULL}, a new ML-KEM-768 key pair is generated with [generate_keys()] (this needs OpenSSL 3.5 or newer). To move an RSA archive to ML-KEM, merge it on its own with an ML-KEM \code{pub_key}.
 #'
 #' @returns Invisibly, a list with \code{path} (the merged file) and
 #'   \code{password} (the password of a newly generated private key, or
@@ -60,13 +60,13 @@ merge_rcdf <- function(rcdf_files, decryption_keys, passwords, merged_file_path,
     path_up <- normalizePath(merged_file_path, winslash = "/", mustWork = FALSE)
     path_up <- sub(paste0("/", basename(path_up), "$"), "", path_up)
     pub_key_name <- tools::file_path_sans_ext(basename(merged_file_path))
-    pub_key <- generate_rsa_keys(
+    pub_key <- generate_keys(
       path = path_up,
       prefix = pub_key_name,
       password = pw
     )
 
-    message(sprintf("Generated new RSA keys in: %s", path_up))
+    message(sprintf("Generated a new key pair in: %s", path_up))
     if (interactive()) {
       message(sprintf("Password for decryption key: %s", pw))
     }

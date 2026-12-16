@@ -1,4 +1,30 @@
-# rcdf 0.2.2
+# rcdf 0.3.0
+
+### Security
+
+* Post-quantum encryption. `write_rcdf()` accepts an ML-KEM public key (FIPS 203) and uses it to protect the archive's data key, so archives kept today can't be opened later with a quantum computer. The data itself was already AES-256 encrypted and is unchanged. `read_rcdf()` detects which kind of key an archive was written with. RSA keys still work for reading and writing.
+
+### New features
+
+* New `generate_keys()` creates a key pair, ML-KEM-768 by default or RSA with `algorithm = "RSA"`. ML-KEM needs the openssl package to be linked to OpenSSL 3.5 or newer (`openssl::openssl_config()$mlkem`); without it `generate_keys()` stops with an error instead of quietly making RSA keys.
+* Sample ML-KEM keys: `sample-mlkem-public-key.pem` and `sample-mlkem-private-key.pem` (password `"1234"`) in `system.file("extdata", package = "rcdf")`.
+
+### Breaking changes
+
+* Archives written with an ML-KEM key can't be read by rcdf 0.2.2 or older, which fails with an unclear error such as `check failed: (inherits(sk, "rsa"))`. Archives written with an RSA key are unchanged and still read everywhere.
+* `merge_rcdf()` without `pub_key` now generates an ML-KEM key pair, so it needs OpenSSL 3.5 or newer. Pass an RSA `pub_key` to avoid this.
+* `encrypt_string()` and `decrypt_string()` work only with RSA keys and say so when given an ML-KEM key.
+* rcdf now needs openssl 3.0.0 or newer.
+
+### Deprecated
+
+* `generate_rsa_keys()` is deprecated; use `generate_keys()`, or `generate_keys(algorithm = "RSA")` for the same keys as before.
+
+### Notes
+
+* To move an existing RSA archive to ML-KEM, merge it on its own: `merge_rcdf("old.rcdf", "rsa-private-key.pem", password, "new.rcdf", pub_key = "mlkem-public-key.pem")`. This decrypts and rewrites all the data.
+
+# rcdf 0.2.2 (unreleased to CRAN)
 
 ### New features
 

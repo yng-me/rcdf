@@ -237,7 +237,8 @@ get_attr <- function(rcdf, attr) {
 #'
 #' @returns A named list corresponding to the \code{metadata.json} stored
 #'   inside the archive. Common keys include \code{log_id}, \code{created_at},
-#'   \code{version}, \code{checksum}, \code{dictionary}, and \code{key}.
+#'   \code{version}, \code{checksum}, \code{dictionary}, and \code{key} (RSA)
+#'   or \code{wrapped_key} (ML-KEM).
 #' @export
 #'
 #' @seealso \code{\link{get_rcdf_metadata}} for retrieving a single metadata key,

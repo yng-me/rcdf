@@ -21,7 +21,7 @@ merge_rcdf(
 
 \item{merged_file_path}{File path or name of the merged RCDF file.}
 
-\item{pub_key}{Public key to encrypt the merged file. If \code{NULL}, a new RSA key pair will be generated.}
+\item{pub_key}{Public key to encrypt the merged file. If \code{NULL}, a new ML-KEM-768 key pair is generated with \code{\link[=generate_keys]{generate_keys()}} (this needs OpenSSL 3.5 or newer). To move an RSA archive to ML-KEM, merge it on its own with an ML-KEM \code{pub_key}.}
 }
 \value{
 Invisibly, a list with \code{path} (the merged file) and
