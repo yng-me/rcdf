@@ -70,6 +70,8 @@ collect.default <- function(data, ...) dplyr::collect(data, ...)
 #' encrypt_string('hello', pub_key)
 
 encrypt_string <- function(x, pub_key) {
+  if (!inherits(pub_key, c("key", "pubkey"))) pub_key <- openssl::read_pubkey(pub_key)
+  check_rsa_key(pub_key)
   x |>
     serialize(connection = NULL) |>
     openssl::rsa_encrypt(pubkey = pub_key) |>
@@ -95,18 +97,19 @@ encrypt_string <- function(x, pub_key) {
 
 decrypt_string <- function(x, prv_key, password = NULL) {
 
-  if(inherits(prv_key, "key")) {
-    key <- prv_key
-  } else if(!is.null(password)) {
-    key <- openssl::read_key(file = prv_key, password = password)
-  } else {
-    key <- openssl::read_key(file = prv_key)
-  }
+  key <- read_private_key(prv_key, password)
+  check_rsa_key(key)
 
   x |>
     openssl::base64_decode() |>
     openssl::rsa_decrypt(key) |>
     unserialize_string()
+}
+
+check_rsa_key <- function(key) {
+  if (!inherits(key, "rsa")) {
+    stop("This needs an RSA key; an ML-KEM key cannot be used here.", call. = FALSE)
+  }
 }
 
 # unserialize() for bytes that come from an archive. Anyone with the public key

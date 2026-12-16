@@ -85,34 +85,40 @@ test_that("hex_to_raw decodes hex", {
 })
 
 
-# Test `generate_rsa_keys()`
-test_that("generate_rsa_keys creates public and private key files", {
+# Test `generate_keys()`
+test_that("generate_keys(algorithm = 'RSA') creates public and private key files", {
   dir <- withr::local_tempdir()
-  pub_path <- generate_rsa_keys(dir)
+  pub_path <- generate_keys(dir, algorithm = "RSA")
   prv_path <- file.path(dir, "private-key.pem")
   expect_true(file.exists(pub_path))
   expect_true(file.exists(prv_path))
 })
 
-test_that("generate_rsa_keys with which='private' returns private key path", {
+test_that("generate_keys with which='private' returns private key path", {
   dir <- withr::local_tempdir()
-  prv_path <- generate_rsa_keys(dir, which = "private")
+  prv_path <- generate_keys(dir, algorithm = "RSA", which = "private")
   expect_true(grepl("private", prv_path))
   expect_true(file.exists(prv_path))
 })
 
-test_that("generate_rsa_keys with password creates password-protected private key", {
+test_that("generate_keys with password creates password-protected private key", {
   dir <- withr::local_tempdir()
-  pub_path <- generate_rsa_keys(dir, password = "secret")
+  pub_path <- generate_keys(dir, algorithm = "RSA", password = "secret")
   prv_path <- file.path(dir, "private-key.pem")
   key <- openssl::read_key(prv_path, password = "secret")
   expect_true(inherits(key, "rsa"))
 })
 
-test_that("generate_rsa_keys with prefix names files correctly", {
+test_that("generate_keys with prefix names files correctly", {
   dir <- withr::local_tempdir()
-  pub_path <- generate_rsa_keys(dir, prefix = "myapp")
+  pub_path <- generate_keys(dir, algorithm = "RSA", prefix = "myapp")
   expect_true(grepl("myapp", basename(pub_path)))
+})
+
+test_that("generate_rsa_keys is deprecated and still makes RSA keys", {
+  dir <- withr::local_tempdir()
+  lifecycle::expect_deprecated(pub_path <- generate_rsa_keys(dir))
+  expect_true(inherits(openssl::read_pubkey(pub_path), "rsa"))
 })
 
 

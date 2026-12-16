@@ -22,9 +22,9 @@ read_rcdf(
 
 \item{...}{Additional parameters passed to other functions, if needed (not yet implemented).}
 
-\item{decryption_key}{The key used to decrypt the RCDF. This can be an RSA or AES key, depending on how the RCDF was encrypted.}
+\item{decryption_key}{The private key used to decrypt the RCDF: an ML-KEM or RSA key object or \code{.pem} file path (matching the key the RCDF was written with), or a legacy AES key.}
 
-\item{password}{A password used for RSA decryption (optional).}
+\item{password}{The password of the private key (optional).}
 
 \item{metadata}{An optional list of metadata object containing data dictionaries, value sets, and primary key constraints for data integrity measure (a \code{data.frame} or \code{tibble} that includes at least two columns: \code{file} and \code{pk_field_name}. This metadata is applied to the data if provided.}
 

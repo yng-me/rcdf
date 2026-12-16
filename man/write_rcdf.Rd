@@ -22,7 +22,7 @@ collected first. See \code{\link{write_parquet}} for the effect on the source co
 
 \item{path}{The path where the RCDF file will be written. The file will be saved with a \code{.rcdf} extension if not already specified.}
 
-\item{pub_key}{The public RSA key used to encrypt the AES encryption keys.}
+\item{pub_key}{The recipient's public key (an ML-KEM or RSA key object, or a path to its \code{.pem} file), used to encrypt the archive's data key. See \code{\link[=generate_keys]{generate_keys()}}.}
 
 \item{...}{Additional arguments passed to helper functions if needed.}
 

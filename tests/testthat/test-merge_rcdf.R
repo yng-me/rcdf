@@ -41,6 +41,7 @@ test_that("merge_rcdf with explicit pub_key merges files and round-trips data", 
 
 
 test_that("merge_rcdf without pub_key auto-generates a key pair and writes a valid file", {
+  skip_if_no_mlkem()
   dir <- withr::local_tempdir()
 
   f1 <- create_rcdf_for_merge(dir, "g1", list(ds = data.frame(x = 1:5)))
@@ -224,6 +225,7 @@ test_that("merge_rcdf keeps the earliest created_at, sets updated_at, and keeps 
 })
 
 test_that("merge_rcdf returns the generated password and path invisibly", {
+  skip_if_no_mlkem()
   dir <- withr::local_tempdir()
   f1 <- create_rcdf_for_merge(dir, "g1", list(ds = data.frame(x = 1:5)))
   merged_path <- file.path(dir, "ret_merged.rcdf")

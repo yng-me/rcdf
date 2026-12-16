@@ -9,7 +9,7 @@ generate_rsa_keys(path, ..., password = NULL, which = "public", prefix = NULL)
 \arguments{
 \item{path}{A character string specifying the directory path where the key files in \code{.pem} format should be saved.}
 
-\item{...}{Additional arguments passed to the \code{openssl::rsa_keygen()} function, such as key size.}
+\item{...}{Additional arguments passed to \code{openssl::rsa_keygen()}, such as key size. Only used when \code{algorithm = "RSA"}.}
 
 \item{password}{A character string specifying the password for the private key. If \code{NULL}, the private key will not be encrypted.}
 
@@ -21,11 +21,11 @@ generate_rsa_keys(path, ..., password = NULL, which = "public", prefix = NULL)
 A character string representing the file path of the generated key (either public or private, based on the \code{which} argument).
 }
 \description{
-This function generates an RSA key pair (public and private) and saves them to specified files.
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 }
-\examples{
-# Generate both public and private RSA keys and save them to the temp directory
-path_to <- tempdir()
-generate_rsa_keys(path = path_to, password = "securepassword")
-
+\details{
+Use \code{\link[=generate_keys]{generate_keys()}} instead, which makes post-quantum ML-KEM keys by
+default. \code{generate_rsa_keys()} is the same as
+\code{generate_keys(algorithm = "RSA")}.
 }
+\keyword{internal}

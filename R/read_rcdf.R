@@ -4,9 +4,9 @@
 #' and loads it into R as an RCDF object.
 #'
 #' @param path A string specifying the path to the RCDF archive (zip file). If a directory is provided, all \code{.rcdf} files within that directory will be processed.
-#' @param decryption_key The key used to decrypt the RCDF. This can be an RSA or AES key, depending on how the RCDF was encrypted.
+#' @param decryption_key The private key used to decrypt the RCDF: an ML-KEM or RSA key object or \code{.pem} file path (matching the key the RCDF was written with), or a legacy AES key.
 #' @param ... Additional parameters passed to other functions, if needed (not yet implemented).
-#' @param password A password used for RSA decryption (optional).
+#' @param password The password of the private key (optional).
 #' @param metadata An optional list of metadata object containing data dictionaries, value sets, and primary key constraints for data integrity measure (a \code{data.frame} or \code{tibble} that includes at least two columns: \code{file} and \code{pk_field_name}. This metadata is applied to the data if provided.
 #' @param ignore_duplicates A \code{logical} flag. If \code{TRUE}, a warning is issued when duplicates are found, based on the primary key/s defined during creation of RCDF file. If \code{FALSE}, the function stops with an error.
 #' @param recursive Logical. If \code{TRUE} and \code{path} is a directory, the function will search recursively for \code{.rcdf} files.

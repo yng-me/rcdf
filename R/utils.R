@@ -38,12 +38,21 @@ as_rcdf <- function(data) {
 }
 
 
-#' Generate RSA key pair and save to files
+#' Generate a key pair and save it to files
 #'
-#' This function generates an RSA key pair (public and private) and saves them to specified files.
+#' Generates a recipient key pair and saves the public and private keys as
+#' \code{.pem} files. Pass the public key to [write_rcdf()] and the private key
+#' to [read_rcdf()].
+#'
+#' The default, ML-KEM-768, is a post-quantum algorithm (FIPS 203): archives
+#' written with it stay protected even against a future quantum computer. It
+#' needs the openssl package to be linked to OpenSSL 3.5 or newer (see
+#' \code{openssl::openssl_config()}); rcdf 0.2.2 and older cannot read archives
+#' written with it. Use \code{algorithm = "RSA"} for keys that work everywhere.
 #'
 #' @param path A character string specifying the directory path where the key files in \code{.pem} format should be saved.
-#' @param ... Additional arguments passed to the \code{openssl::rsa_keygen()} function, such as key size.
+#' @param ... Additional arguments passed to \code{openssl::rsa_keygen()}, such as key size. Only used when \code{algorithm = "RSA"}.
+#' @param algorithm Key type: \code{"ML-KEM-768"} (default) or \code{"RSA"}.
 #' @param password A character string specifying the password for the private key. If \code{NULL}, the private key will not be encrypted.
 #' @param which A character string specifying which key to return. Can be either \code{"public"} or \code{"private"}. Default is \code{"public"}.
 #' @param prefix A character string used as a prefix for the key file names. Defaults to \code{NULL}, which will result in no prefix.
@@ -53,13 +62,20 @@ as_rcdf <- function(data) {
 #' @export
 #'
 #' @examples
-#' # Generate both public and private RSA keys and save them to the temp directory
 #' path_to <- tempdir()
-#' generate_rsa_keys(path = path_to, password = "securepassword")
-#'
+#' if (isTRUE(openssl::openssl_config()$mlkem)) {
+#'   generate_keys(path = path_to, password = "securepassword")
+#' }
+#' generate_keys(path = path_to, algorithm = "RSA", prefix = "rsa")
 
-generate_rsa_keys <- function(path, ..., password = NULL, which = "public", prefix = NULL) {
-  key <- openssl::rsa_keygen(...)
+generate_keys <- function(path, ..., algorithm = c("ML-KEM-768", "RSA"), password = NULL, which = "public", prefix = NULL) {
+  algorithm <- match.arg(algorithm)
+  if (algorithm == "RSA") {
+    key <- openssl::rsa_keygen(...)
+  } else {
+    check_mlkem()
+    key <- openssl::mlkem_keygen(algorithm)
+  }
   path_to <- list(
     public = file.path(path, paste0(c(prefix, "public-key.pem"), collapse = "-")),
     private = file.path(path, paste0(c(prefix, "private-key.pem"), collapse = "-"))
@@ -68,6 +84,27 @@ generate_rsa_keys <- function(path, ..., password = NULL, which = "public", pref
   openssl::write_pem(key, path = path_to$private, password = password)
 
   return(path_to[[which]])
+}
+
+
+#' Generate RSA key pair and save to files
+#'
+#' `r lifecycle::badge('deprecated')`
+#'
+#' Use [generate_keys()] instead, which makes post-quantum ML-KEM keys by
+#' default. \code{generate_rsa_keys()} is the same as
+#' \code{generate_keys(algorithm = "RSA")}.
+#'
+#' @inheritParams generate_keys
+#'
+#' @return A character string representing the file path of the generated key (either public or private, based on the \code{which} argument).
+#'
+#' @keywords internal
+#' @export
+
+generate_rsa_keys <- function(path, ..., password = NULL, which = "public", prefix = NULL) {
+  lifecycle::deprecate_soft("0.3.0", "generate_rsa_keys()", "generate_keys()")
+  generate_keys(path, ..., algorithm = "RSA", password = password, which = which, prefix = prefix)
 }
 
 
@@ -342,6 +379,10 @@ normalize_key_value <- function(value) {
 }
 
 decrypt_key <- function(data, prv_key, password = NULL) {
+
+  if (!is.null(data[["wrapped_key"]])) {
+    return(unwrap_key_mlkem(data[["wrapped_key"]], prv_key, password))
+  }
 
   meta <- extract_key(data)
 

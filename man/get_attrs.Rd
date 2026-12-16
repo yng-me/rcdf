@@ -12,7 +12,8 @@ get_attrs(path)
 \value{
 A named list corresponding to the \code{metadata.json} stored
 inside the archive. Common keys include \code{log_id}, \code{created_at},
-\code{version}, \code{checksum}, \code{dictionary}, and \code{key}.
+\code{version}, \code{checksum}, \code{dictionary}, and \code{key} (RSA)
+or \code{wrapped_key} (ML-KEM).
 }
 \description{
 Extracts and returns the complete metadata JSON stored inside an
