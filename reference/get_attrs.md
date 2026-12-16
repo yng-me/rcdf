@@ -21,7 +21,7 @@ get_attrs(path)
 
 A named list corresponding to the `metadata.json` stored inside the
 archive. Common keys include `log_id`, `created_at`, `version`,
-`checksum`, `dictionary`, and `key`.
+`checksum`, `dictionary`, and `key` (RSA) or `wrapped_key` (ML-KEM).
 
 ## See also
 

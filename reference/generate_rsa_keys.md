@@ -1,7 +1,6 @@
 # Generate RSA key pair and save to files
 
-This function generates an RSA key pair (public and private) and saves
-them to specified files.
+**\[deprecated\]**
 
 ## Usage
 
@@ -18,9 +17,9 @@ generate_rsa_keys(path, ..., password = NULL, which = "public", prefix = NULL)
 
 - ...:
 
-  Additional arguments passed to the
-  [`openssl::rsa_keygen()`](https://rdrr.io/pkg/openssl/man/keygen.html)
-  function, such as key size.
+  Additional arguments passed to
+  [`openssl::rsa_keygen()`](https://rdrr.io/pkg/openssl/man/keygen.html),
+  such as key size. Only used when `algorithm = "RSA"`.
 
 - password:
 
@@ -42,11 +41,9 @@ generate_rsa_keys(path, ..., password = NULL, which = "public", prefix = NULL)
 A character string representing the file path of the generated key
 (either public or private, based on the `which` argument).
 
-## Examples
+## Details
 
-``` r
-# Generate both public and private RSA keys and save them to the temp directory
-path_to <- tempdir()
-generate_rsa_keys(path = path_to, password = "securepassword")
-#> [1] "/tmp/RtmprZ1A7j/public-key.pem"
-```
+Use
+[`generate_keys()`](https://yng-me.github.io/rcdf/reference/generate_keys.md)
+instead, which makes post-quantum ML-KEM keys by default.
+`generate_rsa_keys()` is the same as `generate_keys(algorithm = "RSA")`.

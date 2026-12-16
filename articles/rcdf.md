@@ -47,12 +47,19 @@ Generate a new pair with one function call:
 
 ``` r
 
-pub_key <- generate_rsa_keys(
+pub_key <- generate_keys(
   path = "~/my-keys",         # folder where both files are saved
   password = "a-strong-password"  # optional, but protects the private key
 )
 # pub_key holds the path to the public key — you will pass it to write_rcdf()
 ```
+
+These are ML-KEM keys, a post-quantum algorithm: files written with them
+stay protected even against a future quantum computer. ML-KEM needs the
+openssl package to be linked to OpenSSL 3.5 or newer
+(`openssl::openssl_config()$mlkem` is `TRUE`). If it isn’t, or if the
+files must be read with rcdf 0.2.2 or older, create RSA keys with
+`generate_keys(algorithm = "RSA")` instead.
 
 > **Important:** Your private key is the only way to open your files
 > later. Back it up and store it securely. A password manager or
@@ -78,7 +85,7 @@ my_data$survey <- data.frame(id = 1:100, score = rnorm(100))
 write_rcdf(
   data = my_data,
   path = "~/data/survey-2024.rcdf",
-  pub_key = pub_key              # path returned by generate_rsa_keys()
+  pub_key = pub_key              # path returned by generate_keys()
 )
 ```
 

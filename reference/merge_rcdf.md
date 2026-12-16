@@ -36,8 +36,11 @@ merge_rcdf(
 
 - pub_key:
 
-  Public key to encrypt the merged file. If `NULL`, a new RSA key pair
-  will be generated.
+  Public key to encrypt the merged file. If `NULL`, a new ML-KEM-768 key
+  pair is generated with
+  [`generate_keys()`](https://yng-me.github.io/rcdf/reference/generate_keys.md)
+  (this needs OpenSSL 3.5 or newer). To move an RSA archive to ML-KEM,
+  merge it on its own with an ML-KEM `pub_key`.
 
 ## Value
 

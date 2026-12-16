@@ -10,7 +10,8 @@ format.
 Key features include:
 
 - **Secure data handling**: Functions for reading and writing encrypted
-  Parquet files using AES and RSA encryption.
+  Parquet files using AES encryption, with the key protected by
+  post-quantum ML-KEM or RSA.
 - **Metadata management**: Tools for handling and storing metadata in
   RCDF files, including automated key generation and decryption.
 - **Parquet integration**: Full integration with the `arrow` package to

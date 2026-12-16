@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rcdf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -126,11 +126,17 @@ that work together:</p>
 </table>
 <p>Generate a new pair with one function call:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">pub_key</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/generate_rsa_keys.html">generate_rsa_keys</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">pub_key</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/generate_keys.html">generate_keys</a></span><span class="op">(</span></span>
 <span>  path <span class="op">=</span> <span class="st">"~/my-keys"</span>,         <span class="co"># folder where both files are saved</span></span>
 <span>  password <span class="op">=</span> <span class="st">"a-strong-password"</span>  <span class="co"># optional, but protects the private key</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co"># pub_key holds the path to the public key — you will pass it to write_rcdf()</span></span></code></pre></div>
+<p>These are ML-KEM keys, a post-quantum algorithm: files written with
+them stay protected even against a future quantum computer. ML-KEM needs
+the openssl package to be linked to OpenSSL 3.5 or newer
+(<code>openssl::openssl_config()$mlkem</code> is <code>TRUE</code>). If
+it isn’t, or if the files must be read with rcdf 0.2.2 or older, create
+RSA keys with <code>generate_keys(algorithm = "RSA")</code> instead.</p>
 <blockquote>
 <p><strong>Important:</strong> Your private key is the only way to open
 your files later. Back it up and store it securely. A password manager
@@ -155,7 +161,7 @@ or encrypted drive is a good choice.</p>
 <span><span class="fu"><a href="../reference/write_rcdf.html">write_rcdf</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">my_data</span>,</span>
 <span>  path <span class="op">=</span> <span class="st">"~/data/survey-2024.rcdf"</span>,</span>
-<span>  pub_key <span class="op">=</span> <span class="va">pub_key</span>              <span class="co"># path returned by generate_rsa_keys()</span></span>
+<span>  pub_key <span class="op">=</span> <span class="va">pub_key</span>              <span class="co"># path returned by generate_keys()</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>This creates <code>survey-2024.rcdf</code> — a single, portable file
 containing all your tables, fully encrypted and ready to share.</p>

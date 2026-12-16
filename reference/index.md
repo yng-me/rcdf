@@ -18,11 +18,11 @@
 - [`encrypt_string()`](https://yng-me.github.io/rcdf/reference/encrypt_string.md)
   : Encrypt string using RSA
 
+- [`generate_keys()`](https://yng-me.github.io/rcdf/reference/generate_keys.md)
+  : Generate a key pair and save it to files
+
 - [`generate_pw()`](https://yng-me.github.io/rcdf/reference/generate_pw.md)
   : Generate a random password
-
-- [`generate_rsa_keys()`](https://yng-me.github.io/rcdf/reference/generate_rsa_keys.md)
-  : Generate RSA key pair and save to files
 
 - [`get_attr()`](https://yng-me.github.io/rcdf/reference/get_attr.md) :
   Get metadata attribute from RCDF data

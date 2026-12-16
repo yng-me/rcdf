@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rcdf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,7 +43,37 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.2.2" id="rcdf-022">rcdf 0.2.2<a class="anchor" aria-label="anchor" href="#rcdf-022"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.3.0" id="rcdf-030">rcdf 0.3.0<a class="anchor" aria-label="anchor" href="#rcdf-030"></a></h2>
+<div class="section level4">
+<h4 id="security-0-3-0">Security<a class="anchor" aria-label="anchor" href="#security-0-3-0"></a></h4>
+<ul><li>Post-quantum encryption. <code><a href="../reference/write_rcdf.html">write_rcdf()</a></code> accepts an ML-KEM public key (FIPS 203) and uses it to protect the archive’s data key, so archives kept today can’t be opened later with a quantum computer. The data itself was already AES-256 encrypted and is unchanged. <code><a href="../reference/read_rcdf.html">read_rcdf()</a></code> detects which kind of key an archive was written with. RSA keys still work for reading and writing.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="new-features-0-3-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-3-0"></a></h4>
+<ul><li>New <code><a href="../reference/generate_keys.html">generate_keys()</a></code> creates a key pair, ML-KEM-768 by default or RSA with <code>algorithm = "RSA"</code>. ML-KEM needs the openssl package to be linked to OpenSSL 3.5 or newer (<code>openssl::openssl_config()$mlkem</code>); without it <code><a href="../reference/generate_keys.html">generate_keys()</a></code> stops with an error instead of quietly making RSA keys.</li>
+<li>Sample ML-KEM keys: <code>sample-mlkem-public-key.pem</code> and <code>sample-mlkem-private-key.pem</code> (password <code>"1234"</code>) in <code>system.file("extdata", package = "rcdf")</code>.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="breaking-changes-0-3-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-3-0"></a></h4>
+<ul><li>Archives written with an ML-KEM key can’t be read by rcdf 0.2.2 or older, which fails with an unclear error such as <code>check failed: (inherits(sk, "rsa"))</code>. Archives written with an RSA key are unchanged and still read everywhere.</li>
+<li>
+<code><a href="../reference/merge_rcdf.html">merge_rcdf()</a></code> without <code>pub_key</code> now generates an ML-KEM key pair, so it needs OpenSSL 3.5 or newer. Pass an RSA <code>pub_key</code> to avoid this.</li>
+<li>
+<code><a href="../reference/encrypt_string.html">encrypt_string()</a></code> and <code><a href="../reference/decrypt_string.html">decrypt_string()</a></code> work only with RSA keys and say so when given an ML-KEM key.</li>
+<li>rcdf now needs openssl 3.0.0 or newer.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="deprecated-0-3-0">Deprecated<a class="anchor" aria-label="anchor" href="#deprecated-0-3-0"></a></h4>
+<ul><li>
+<code><a href="../reference/generate_rsa_keys.html">generate_rsa_keys()</a></code> is deprecated; use <code><a href="../reference/generate_keys.html">generate_keys()</a></code>, or <code>generate_keys(algorithm = "RSA")</code> for the same keys as before.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="notes-0-3-0">Notes<a class="anchor" aria-label="anchor" href="#notes-0-3-0"></a></h4>
+<ul><li>To move an existing RSA archive to ML-KEM, merge it on its own: <code>merge_rcdf("old.rcdf", "rsa-private-key.pem", password, "new.rcdf", pub_key = "mlkem-public-key.pem")</code>. This decrypts and rewrites all the data.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.2" id="rcdf-022-unreleased-to-cran">rcdf 0.2.2 (unreleased to CRAN)<a class="anchor" aria-label="anchor" href="#rcdf-022-unreleased-to-cran"></a></h2>
 <div class="section level4">
 <h4 id="new-features-0-2-2">New features<a class="anchor" aria-label="anchor" href="#new-features-0-2-2"></a></h4>
 <ul><li>Larger-than-memory data. <code><a href="../reference/write_rcdf.html">write_rcdf()</a></code> accepts lazy DuckDB tables (e.g. <code>dplyr::tbl(con, "x")</code>) and writes them without loading them into R. <code>read_rcdf(lazy = TRUE)</code> no longer loads the data either: nothing is read until you <code><a href="../reference/collect.html">collect()</a></code>, so filter or summarise first. Lazy tables from other databases still work but are loaded into R first.</li>

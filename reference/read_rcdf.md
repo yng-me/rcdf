@@ -35,12 +35,13 @@ read_rcdf(
 
 - decryption_key:
 
-  The key used to decrypt the RCDF. This can be an RSA or AES key,
-  depending on how the RCDF was encrypted.
+  The private key used to decrypt the RCDF: an ML-KEM or RSA key object
+  or `.pem` file path (matching the key the RCDF was written with), or a
+  legacy AES key.
 
 - password:
 
-  A password used for RSA decryption (optional).
+  The password of the private key (optional).
 
 - metadata:
 

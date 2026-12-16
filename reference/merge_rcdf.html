@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rcdf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,7 +79,7 @@
 
 
 <dt id="arg-pub-key">pub_key<a class="anchor" aria-label="anchor" href="#arg-pub-key"></a></dt>
-<dd><p>Public key to encrypt the merged file. If <code>NULL</code>, a new RSA key pair will be generated.</p></dd>
+<dd><p>Public key to encrypt the merged file. If <code>NULL</code>, a new ML-KEM-768 key pair is generated with <code><a href="generate_keys.html">generate_keys()</a></code> (this needs OpenSSL 3.5 or newer). To move an RSA archive to ML-KEM, merge it on its own with an ML-KEM <code>pub_key</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

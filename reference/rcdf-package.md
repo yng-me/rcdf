@@ -3,8 +3,8 @@
 Utilities for reading, writing, and managing RCDF files, including
 encryption and decryption support. It offers a flexible interface for
 handling data stored in encrypted Parquet format, along with metadata
-extraction, key management, and secure operations using AES and RSA
-encryptions.
+extraction, key management, and secure operations using AES encryption,
+with the data key protected by post-quantum ML-KEM or RSA.
 
 ## See also
 

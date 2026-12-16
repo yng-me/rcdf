@@ -40,7 +40,9 @@ write_rcdf(
 
 - pub_key:
 
-  The public RSA key used to encrypt the AES encryption keys.
+  The recipient's public key (an ML-KEM or RSA key object, or a path to
+  its `.pem` file), used to encrypt the archive's data key. See
+  [`generate_keys()`](https://yng-me.github.io/rcdf/reference/generate_keys.md).
 
 - ...:
 

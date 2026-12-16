@@ -29,9 +29,9 @@ A character string representing the generated password.
 
 ``` r
 generate_pw()
-#> [1] "unKLWumZR%EZ<ExL"
+#> [1] "s>gnz=EI*0+TBMjI"
 generate_pw(32)
-#> [1] "hUeew57Btc!IfVwhe8Xdm%taOdQN*gU@"
+#> [1] "MNbuK<vnc$6zv&9nEAwR$iVuA+QT20dc"
 generate_pw(12, special_chr = FALSE)
-#> [1] "LdSHCkgEw9PT"
+#> [1] "DI2pFxKsPXG6"
 ```
