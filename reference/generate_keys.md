@@ -73,7 +73,7 @@ path_to <- tempdir()
 if (isTRUE(openssl::openssl_config()$mlkem)) {
   generate_keys(path = path_to, password = "securepassword")
 }
-#> [1] "/tmp/RtmpCgPpDv/public-key.pem"
+#> [1] "/tmp/RtmpEEVu8y/public-key.pem"
 generate_keys(path = path_to, algorithm = "RSA", prefix = "rsa")
-#> [1] "/tmp/RtmpCgPpDv/rsa-public-key.pem"
+#> [1] "/tmp/RtmpEEVu8y/rsa-public-key.pem"
 ```

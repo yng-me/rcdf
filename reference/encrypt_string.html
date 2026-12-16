@@ -39,7 +39,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Encrypt string using RSA</h1>
-      <small class="dont-index">Source: <a href="https://github.com/yng-me/rcdf/blob/main/R/helpers.R" class="external-link"><code>R/helpers.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/yng-me/rcdf/blob/v0.3.0/R/helpers.R" class="external-link"><code>R/helpers.R</code></a></small>
       <div class="d-none name"><code>encrypt_string.Rd</code></div>
     </div>
 
@@ -74,7 +74,7 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, package <span class="op">=</span> <span class="st">"rcdf"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">pub_key</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">dir</span>, <span class="st">'sample-public-key.pem'</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">encrypt_string</span><span class="op">(</span><span class="st">'hello'</span>, <span class="va">pub_key</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "qsfIJMix8TojUrZ5B5i7M6POYmkVevv/xs5FFDX45JVhhyIHD3+G/FNRCQu7cznNlbZdL67wlnvBtn9k3/c+HZkYt+TEHt9wjZO9UNN+6yM12LunC+a03+8dEz6QbtQM06Mja1dnce0axrxMzlR0q4RqloasDWIgO7K40vhTKOiG6lpNbqnIGTbKHkKOAZ/cr4N1EWitwD2HiD/0QXMCAAw+gxGGXeQscwRQ8U0HNd452Wf/hRXwBRsQdu0qBBSXnSoshFlmS6cNrTiahA2Of7/vT2l/SinnvhbXKUiIWAi5ptt0jImjS8SKKdshUoMUMCsR6I+P35bOhzWC9CDYNQ=="</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "HFZtFkAFMpdlbe5H0viKCKiPGBa1yZlDlwO1DM+pecNCH0Kif4NEQ+kPcVsbMayIZUT7RW5s/ccBnTjJqT2cY/Xz14tja+U5JXw48ZUa0WaGYs0rlZldVsIYN9g1FQfaCi5Nh1y5Vl8sRclHutYiJaqDuIMobNx3Oybpd1RTIsIACpNtDi0AUDLjS1yx9FO2Ne9SCKdwE6ME8Nu8e6T41X3qQxG5lCQ7ep21KeX4jkO/TSao150Qp8Ap+OPDD1VE6Vk1anFj0lIBrMmClokIQbaU67TM9Tfp8G099YJ6gY/idQyuXwM1WJGyl8EqAatPEEfWhMfMaJUeDgfwxEKuhg=="</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
